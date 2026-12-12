@@ -2,29 +2,31 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#a9542f">
+<meta name="theme-color" content="#6b5240">
 <title>沖繩四人行</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
 /* Layout: one mobile column; sticky ticket-style header with route strip, tabbed body, bottom-sheet editor */
-/* Palette: warm sand, terracotta, olive */
+/* Palette: earth tones — linen, khaki, camel, coffee, sage */
 :root{
-  --bg:#f5eee2; --surface:#fffbf4; --sunk:#ede3d2; --ink:#3b2b1f; --muted:#7c6757; --line:#e3d5c0;
-  --ai:#a9542f; --ai-soft:#f6e3d6; --ichou:#d9a95a; --ichou-soft:#f8ecd2; --olive:#66752f; --olive-soft:#e7ead3;
-  --pos:#5c6f22; --neg:#b03a2a;
+  --bg:#f2ede4; --surface:#fbf9f4; --sunk:#e8e0d2; --ink:#3a2f27; --muted:#7a6c5e; --line:#ddd3c3;
+  --ai:#6b5240; --ai-soft:#ece3d6; --ichou:#b89a72; --ichou-soft:#efe6d6; --olive:#6f7350; --olive-soft:#e5e5d6;
+  --pos:#5d6b3b; --neg:#9a3f36;
   --sans:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --r:16px;
+  --paws:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%236b5240' fill-opacity='.06'%3E%3Cg transform='translate(18 20) rotate(-18)'%3E%3Cellipse cx='12' cy='15.5' rx='5' ry='4.2'/%3E%3Cellipse cx='5.5' cy='9.5' rx='2.1' ry='2.6'/%3E%3Cellipse cx='9.5' cy='5.5' rx='2.1' ry='2.7'/%3E%3Cellipse cx='14.5' cy='5.5' rx='2.1' ry='2.7'/%3E%3Cellipse cx='18.5' cy='9.5' rx='2.1' ry='2.6'/%3E%3C/g%3E%3Cg transform='translate(88 86) rotate(16)'%3E%3Cellipse cx='12' cy='15.5' rx='5' ry='4.2'/%3E%3Cellipse cx='5.5' cy='9.5' rx='2.1' ry='2.6'/%3E%3Cellipse cx='9.5' cy='5.5' rx='2.1' ry='2.7'/%3E%3Cellipse cx='14.5' cy='5.5' rx='2.1' ry='2.7'/%3E%3Cellipse cx='18.5' cy='9.5' rx='2.1' ry='2.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --pawmask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='12' cy='15.5' rx='5' ry='4.2'/%3E%3Cellipse cx='5.5' cy='9.5' rx='2.1' ry='2.6'/%3E%3Cellipse cx='9.5' cy='5.5' rx='2.1' ry='2.7'/%3E%3Cellipse cx='14.5' cy='5.5' rx='2.1' ry='2.7'/%3E%3Cellipse cx='18.5' cy='9.5' rx='2.1' ry='2.6'/%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#1b1611; --surface:#26201a; --sunk:#1f1a14; --ink:#f2e8d9; --muted:#b9a691; --line:#3d3329;
-  --ai:#e39470; --ai-soft:#40291e; --ichou:#e6c07a; --ichou-soft:#3b301c; --olive:#b4c477; --olive-soft:#2e3219; --pos:#b0c66c; --neg:#f08b75; color-scheme:dark}}
+  --bg:#1b1815; --surface:#25211c; --sunk:#1f1b17; --ink:#eee6da; --muted:#b2a594; --line:#3b342c;
+  --ai:#c8ab88; --ai-soft:#3a3027; --ichou:#c9b08a; --ichou-soft:#35302a; --olive:#b3b58f; --olive-soft:#2d2d24; --pos:#afbf86; --neg:#e3907f; --paws:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%23c8ab88' fill-opacity='.07'%3E%3Cg transform='translate(18 20) rotate(-18)'%3E%3Cellipse cx='12' cy='15.5' rx='5' ry='4.2'/%3E%3Cellipse cx='5.5' cy='9.5' rx='2.1' ry='2.6'/%3E%3Cellipse cx='9.5' cy='5.5' rx='2.1' ry='2.7'/%3E%3Cellipse cx='14.5' cy='5.5' rx='2.1' ry='2.7'/%3E%3Cellipse cx='18.5' cy='9.5' rx='2.1' ry='2.6'/%3E%3C/g%3E%3Cg transform='translate(88 86) rotate(16)'%3E%3Cellipse cx='12' cy='15.5' rx='5' ry='4.2'/%3E%3Cellipse cx='5.5' cy='9.5' rx='2.1' ry='2.6'/%3E%3Cellipse cx='9.5' cy='5.5' rx='2.1' ry='2.7'/%3E%3Cellipse cx='14.5' cy='5.5' rx='2.1' ry='2.7'/%3E%3Cellipse cx='18.5' cy='9.5' rx='2.1' ry='2.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#1b1611; --surface:#26201a; --sunk:#1f1a14; --ink:#f2e8d9; --muted:#b9a691; --line:#3d3329;
-  --ai:#e39470; --ai-soft:#40291e; --ichou:#e6c07a; --ichou-soft:#3b301c; --olive:#b4c477; --olive-soft:#2e3219; --pos:#b0c66c; --neg:#f08b75; color-scheme:dark}
+  --bg:#1b1815; --surface:#25211c; --sunk:#1f1b17; --ink:#eee6da; --muted:#b2a594; --line:#3b342c;
+  --ai:#c8ab88; --ai-soft:#3a3027; --ichou:#c9b08a; --ichou-soft:#35302a; --olive:#b3b58f; --olive-soft:#2d2d24; --pos:#afbf86; --neg:#e3907f; --paws:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%23c8ab88' fill-opacity='.07'%3E%3Cg transform='translate(18 20) rotate(-18)'%3E%3Cellipse cx='12' cy='15.5' rx='5' ry='4.2'/%3E%3Cellipse cx='5.5' cy='9.5' rx='2.1' ry='2.6'/%3E%3Cellipse cx='9.5' cy='5.5' rx='2.1' ry='2.7'/%3E%3Cellipse cx='14.5' cy='5.5' rx='2.1' ry='2.7'/%3E%3Cellipse cx='18.5' cy='9.5' rx='2.1' ry='2.6'/%3E%3C/g%3E%3Cg transform='translate(88 86) rotate(16)'%3E%3Cellipse cx='12' cy='15.5' rx='5' ry='4.2'/%3E%3Cellipse cx='5.5' cy='9.5' rx='2.1' ry='2.6'/%3E%3Cellipse cx='9.5' cy='5.5' rx='2.1' ry='2.7'/%3E%3Cellipse cx='14.5' cy='5.5' rx='2.1' ry='2.7'/%3E%3Cellipse cx='18.5' cy='9.5' rx='2.1' ry='2.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+body{background:var(--bg) var(--paws);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--ichou);outline-offset:2px}
@@ -33,8 +35,8 @@ button{cursor:pointer}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ai)}
 
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ai);color:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header{color:#1b1611}}
-:root[data-theme="dark"] header{color:#1b1611}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header{color:#1b1815}}
+:root[data-theme="dark"] header{color:#1b1815}
 header .wrap{padding-block:14px 0}
 .toprow{display:flex;align-items:center;justify-content:space-between;gap:12px}
 h1{margin:0;font-size:19px;font-weight:900;letter-spacing:.02em;text-wrap:balance}
@@ -77,7 +79,7 @@ main{padding-block:16px 120px}
 .empty{text-align:center;color:var(--muted);padding:40px 16px}
 .empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 
-.fab{position:fixed;right:max(18px,calc(env(safe-area-inset-right,0px) + 18px));bottom:calc(env(safe-area-inset-bottom,0px) + 22px);z-index:6;border:0;border-radius:999px;background:var(--ichou);color:#3b2b1f;font-weight:900;font-size:16px;padding:14px 22px;box-shadow:0 6px 20px rgba(90,50,20,.28)}
+.fab{position:fixed;right:max(18px,calc(env(safe-area-inset-right,0px) + 18px));bottom:calc(env(safe-area-inset-bottom,0px) + 22px);z-index:6;border:0;border-radius:999px;background:var(--ichou);color:#2f251e;font-weight:900;font-size:16px;padding:14px 22px;box-shadow:0 6px 20px rgba(60,45,30,.28)}
 
 /* settle */
 .bal{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 16px}
@@ -105,13 +107,13 @@ h3{font-size:13px;letter-spacing:.08em;color:var(--muted);margin:22px 4px 8px;fo
 .item.idea{background:repeating-linear-gradient(135deg,transparent 0 10px,var(--ichou-soft) 10px 11px)}
 .tag{display:inline-block;font-size:11px;font-weight:700;padding:0 7px;border-radius:999px;margin-right:6px;vertical-align:1px}
 .tag.fixed{background:var(--olive);color:var(--surface)}
-.tag.idea{background:var(--ichou);color:#3b2b1f}
+.tag.idea{background:var(--ichou);color:#2f251e}
 .tag.done{background:var(--pos);color:var(--surface)}
 .additem{width:100%;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ai);font-weight:700;padding:10px 14px;text-align:left;font-size:13px}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:2px 4px 0}
 
 /* sheet */
-.scrim{position:fixed;inset:0;background:rgba(40,25,10,.45);z-index:20}
+.scrim{position:fixed;inset:0;background:rgba(35,28,20,.45);z-index:20}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--surface);border-radius:20px 20px 0 0;max-height:92%;overflow-y:auto;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}
 .sheet .wrap{padding-block:18px 0;display:grid;gap:14px}
 .sheet h2{margin:0;font-size:17px;font-weight:900}
@@ -164,6 +166,28 @@ a.btn{text-decoration:none;color:var(--ink);display:inline-block}
 .wxwear .petbox{float:right;margin:0 0 0 8px}.wxwear .petbox .pet{width:52px;height:52px}
 .wxwear p{margin:0 0 6px;font-size:14px}.wxwear p:last-child{margin-bottom:0}
 nav button{font-size:13.5px;white-space:nowrap}
+/* more pets: mini heads, paws, footer */
+.pet.mini{width:24px;height:24px;flex:0 0 auto;vertical-align:-6px}
+.paw{width:14px;height:14px;fill:currentColor;vertical-align:-2px;flex:0 0 auto}
+h1{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.toprow>div:first-child{flex:0 0 auto}
+.hpets{display:inline-flex;gap:0}.hpets .pet.mini{width:28px;height:28px}
+.hpets .pet:first-child{transform:rotate(-8deg)}.hpets .pet:last-child{transform:rotate(8deg);margin-left:-4px}
+.dayhead h2{display:flex;align-items:center;gap:6px}
+.pchip{align-items:center}.pchip .pet.mini{width:20px;height:20px;margin-left:-6px}
+.phead h2{display:flex;align-items:center;gap:6px}
+.bal b .pet.mini{margin-right:6px}
+.xfer .arrow{display:inline-flex;align-items:center;gap:4px}.xfer .arrow .paw{color:var(--ichou)}
+.additem .paw{margin-right:4px}
+.peek{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0 4px -2px;color:var(--muted);font-size:12px}
+.peek .pet{width:46px;height:46px}
+.foot{display:grid;justify-items:center;gap:4px;margin:34px 0 0;color:var(--muted);font-size:12px;text-align:center}
+.foot .pair{width:170px;height:82px}.foot .pair .pet{width:64px;height:64px}
+.foot p{margin:0;display:flex;align-items:center;gap:6px}
+.sheet h2{display:flex;align-items:center;gap:8px}
+.fab{display:flex;align-items:center;gap:6px}
+.fab::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:var(--pawmask) center/contain no-repeat;mask:var(--pawmask) center/contain no-repeat}
+.toast{display:flex;align-items:center;gap:6px}
 @media (prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.4}}}
 </style>
 <style>
@@ -174,7 +198,7 @@ img{max-width:100%}
 [hidden]{display:none!important}
 /* trip-password lock screen */
 .syncstat{font-size:11px;opacity:.85;margin-top:2px}
-.syncstat.warn{opacity:1;background:var(--ichou);color:#3b2b1f;border-radius:6px;padding:1px 6px;display:inline-block;font-weight:700}
+.syncstat.warn{opacity:1;background:var(--ichou);color:#2f251e;border-radius:6px;padding:1px 6px;display:inline-block;font-weight:700}
 .lock{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--ai);padding:24px max(16px,env(safe-area-inset-left,0px)) 24px max(16px,env(safe-area-inset-right,0px))}
 .lockbox{width:min(360px,100%);background:var(--surface);color:var(--ink);border-radius:20px;padding:28px 22px;display:grid;gap:12px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25)}
 .pair{position:relative;justify-self:center;width:200px;height:96px;display:flex;align-items:flex-end;justify-content:center;gap:4px}
@@ -185,8 +209,8 @@ img{max-width:100%}
 .namegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .lockbox .namegrid input{font-size:15px;padding:10px}
 #setupExtra{display:grid;gap:8px}
-.lock{background:radial-gradient(circle at 20% 10%,#c46a42,transparent 60%),var(--ai)}
-.lockbox h1{margin:0;font-size:20px;font-weight:900}
+.lock{background:radial-gradient(circle at 20% 10%,#9a7d61,transparent 60%),var(--ai)}
+.lockbox h1{margin:0;font-size:20px;font-weight:900;justify-content:center}
 .lockbox p{margin:0;color:var(--muted);font-size:13px}
 .lockbox input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;font-size:18px;text-align:center}
 .lockbox button{border:0;border-radius:12px;padding:12px;font-weight:900;font-size:16px;background:var(--ai);color:var(--surface)}
@@ -199,29 +223,30 @@ img{max-width:100%}
 /* Hand-drawn pets (original art): a round tabby cat and a floppy-eared pup. */
 window.PETS = {
   cat: `<svg class="pet" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#3b2b1f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M13 30 L11 9 L27 19 Z" fill="#e3995a"/><path d="M51 30 L53 9 L37 19 Z" fill="#e3995a"/>
-    <path d="M15 22 L14 14 L21 19 Z" fill="#f5c7ae" stroke="none"/><path d="M49 22 L50 14 L43 19 Z" fill="#f5c7ae" stroke="none"/>
-    <ellipse cx="32" cy="37" rx="22" ry="19" fill="#eeaa6a"/>
-    <path d="M27 20 q2 4 0 7 M32 19 v8 M37 20 q-2 4 0 7" stroke="#b9683a" fill="none"/>
+    <path d="M13 30 L11 9 L27 19 Z" fill="#c9a47a"/><path d="M51 30 L53 9 L37 19 Z" fill="#c9a47a"/>
+    <path d="M15 22 L14 14 L21 19 Z" fill="#ecd2bd" stroke="none"/><path d="M49 22 L50 14 L43 19 Z" fill="#ecd2bd" stroke="none"/>
+    <ellipse cx="32" cy="37" rx="22" ry="19" fill="#d6b791"/>
+    <path d="M27 20 q2 4 0 7 M32 19 v8 M37 20 q-2 4 0 7" stroke="#94714f" fill="none"/>
     <path d="M20 37 q3 -4 6 0 M38 37 q3 -4 6 0" fill="none"/>
-    <path d="M30 42 h4 l-2 2.4 z" fill="#b8573f" stroke-width="1.4"/>
+    <path d="M30 42 h4 l-2 2.4 z" fill="#a8665a" stroke-width="1.4"/>
     <path d="M32 44.5 q-2 3 -5 1.5 M32 44.5 q2 3 5 1.5" fill="none" stroke-width="1.6"/>
     <path d="M10 40 h9 M11 45 l8 -2 M54 40 h-9 M53 45 l-8 -2" stroke-width="1.4" fill="none"/></g>
-    <circle cx="19" cy="44" r="3.2" fill="#f08f78" opacity=".55"/><circle cx="45" cy="44" r="3.2" fill="#f08f78" opacity=".55"/></svg>`,
+    <circle cx="19" cy="44" r="3.2" fill="#d99a8c" opacity=".55"/><circle cx="45" cy="44" r="3.2" fill="#d99a8c" opacity=".55"/></svg>`,
   dog: `<svg class="pet" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#3b2b1f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-    <ellipse cx="32" cy="35" rx="20" ry="20" fill="#f3dfbd"/>
-    <path d="M14 22 C5 24 5 42 11 47 C16 44 17 32 16 25 Z" fill="#9a643f"/>
-    <path d="M50 22 C59 24 59 42 53 47 C48 44 47 32 48 25 Z" fill="#9a643f"/>
-    <path d="M36 17 C44 18 48 24 47 31 C42 30 38 24 36 17 Z" fill="#c98a55" stroke="none"/>
+    <ellipse cx="32" cy="35" rx="20" ry="20" fill="#f0e6d4"/>
+    <path d="M14 22 C5 24 5 42 11 47 C16 44 17 32 16 25 Z" fill="#7a5a43"/>
+    <path d="M50 22 C59 24 59 42 53 47 C48 44 47 32 48 25 Z" fill="#7a5a43"/>
+    <path d="M36 17 C44 18 48 24 47 31 C42 30 38 24 36 17 Z" fill="#b39070" stroke="none"/>
     <circle cx="24" cy="34" r="2.6" fill="#3b2b1f" stroke="none"/><circle cx="40" cy="34" r="2.6" fill="#3b2b1f" stroke="none"/>
     <circle cx="25" cy="33" r=".9" fill="#fff" stroke="none"/><circle cx="41" cy="33" r=".9" fill="#fff" stroke="none"/>
     <ellipse cx="32" cy="44" rx="9" ry="7" fill="#fff8ec"/>
     <ellipse cx="32" cy="40.5" rx="3.6" ry="2.6" fill="#3b2b1f"/>
     <path d="M32 43 v2.5 M32 45.5 q-3 2.5 -5 0 M32 45.5 q3 2.5 5 0" fill="none" stroke-width="1.6"/>
-    <path d="M30 47.5 q2 5 4 0" fill="#f08f78" stroke-width="1.4"/></g>
-    <circle cx="19" cy="41" r="3" fill="#f08f78" opacity=".45"/><circle cx="45" cy="41" r="3" fill="#f08f78" opacity=".45"/></svg>`,
+    <path d="M30 47.5 q2 5 4 0" fill="#d99a8c" stroke-width="1.4"/></g>
+    <circle cx="19" cy="41" r="3" fill="#d99a8c" opacity=".45"/><circle cx="45" cy="41" r="3" fill="#d99a8c" opacity=".45"/></svg>`,
 };
-window.PETS.pair = `<div class="pair" aria-hidden="true"><svg class="sun" viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="#e6b45e"/><g stroke="#e6b45e" stroke-width="3" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/></g></svg>${window.PETS.cat}${window.PETS.dog}<svg class="wave" viewBox="0 0 160 14" preserveAspectRatio="none"><path d="M0 8 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V14 H0Z" fill="#7fb3ad" opacity=".55"/></svg></div>`;
+window.PETS.paw = `<svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="5" ry="4.2"/><ellipse cx="5.5" cy="9.5" rx="2.1" ry="2.6"/><ellipse cx="9.5" cy="5.5" rx="2.1" ry="2.7"/><ellipse cx="14.5" cy="5.5" rx="2.1" ry="2.7"/><ellipse cx="18.5" cy="9.5" rx="2.1" ry="2.6"/></svg>`;
+window.PETS.pair = `<div class="pair" aria-hidden="true"><svg class="sun" viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="#c9a676"/><g stroke="#c9a676" stroke-width="3" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/></g></svg>${window.PETS.cat}${window.PETS.dog}<svg class="wave" viewBox="0 0 160 14" preserveAspectRatio="none"><path d="M0 8 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V14 H0Z" fill="#9eae9c" opacity=".6"/></svg></div>`;
 </script>
 <div id="lock" class="lock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
   <form id="lockForm" class="lockbox" autocomplete="off">
@@ -493,7 +518,7 @@ window.PETS.pair = `<div class="pair" aria-hidden="true"><svg class="sun" viewBo
 <header>
   <div class="wrap">
     <div class="toprow">
-      <div><h1>沖繩 四人行</h1><div class="dates">2027.01.05 – 01.07</div><div class="syncstat" id="syncStat" role="status" aria-live="polite">連線中…</div></div>
+      <div><h1>沖繩 四人行<span class="hpets" aria-hidden="true"></span></h1><div class="dates">2027.01.05 – 01.07</div><div class="syncstat" id="syncStat" role="status" aria-live="polite">連線中…</div></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="iconbtn" id="btnAir" type="button">✈ 航班</button><button class="iconbtn" id="btnMe" type="button">選我是誰</button><button class="iconbtn" id="btnSettings" type="button">成員・匯率</button></div>
     </div>
     <div class="route" aria-label="路線"><b>桃園</b><i></i><span>1/5 IT230 06:35</span><i></i><b>那霸</b><i></i><span>1/7 IT233 18:40</span><i></i><b>桃園</b></div>
@@ -547,7 +572,7 @@ function maybeAskMe(){
   if (S.meChecked && S.settingsLoaded && !memberIds().includes(S.me) && !$('.sheet')) meSheet(true);
 }
 function meSheet(first){
-  openSheet(`<h2>你是哪一位？</h2>
+  openSheet(`<h2>${MINI('cat')}你是哪一位？</h2>
     <p class="note" style="margin:0">選好之後，記帳時「誰付的」會預設是你，結算也會標出你的部分。只存在這支手機，隨時可以從右上「我是…」更改。</p>
     <div class="chips" style="gap:10px">${S.members.map(m => `<button type="button" class="chip" style="padding:10px 18px;font-size:16px" data-me="${m.id}" aria-pressed="${m.id===S.me}">${esc(m.name)}</button>`).join('')}</div>
     ${first ? '' : '<div class="actions"><button type="button" class="btn" data-close>取消</button></div>'}`);
@@ -574,7 +599,7 @@ const wd = s => '日一二三四五六'[new Date(s + 'T12:00:00').getDay()];
 
 function toast(msg){
   document.querySelectorAll('.toast').forEach(x => x.remove());
-  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t);
+  const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = PAW(); t.append(msg); document.body.appendChild(t);
   setTimeout(() => t.remove(), 2600);
 }
 function writeFailed(e){
@@ -674,7 +699,7 @@ function render(){
   else if (S.tab === 'settle') html += renderSettle();
   else if (S.tab === 'wx') html += renderWeather();
   else html += renderPlan();
-  main.innerHTML = html;
+  main.innerHTML = html + FOOT();
 }
 
 function renderLedger(phase){
@@ -697,20 +722,21 @@ function renderLedger(phase){
         ? `<div class="big num">${pre ? twdC(meOwe) : yenC(meOwe)}</div><div class="sub num">${pre ? '≈ ' + yenC(meOwe) : '= ' + twdC(meOwe)}</div>`
         : `<div class="big num">${pre ? twdC(totalC / Math.max(1,S.members.length)) : yen(totalY / Math.max(1,S.members.length))}</div><div class="sub">選了自己的名字後顯示你的部分</div>`}</div>
   </section>
-  <div class="people" aria-label="每人分攤後的花費">${S.members.map(m => `<span class="pchip"${m.id===S.me?' style="border-color:var(--ai)"':''}>${esc(m.name)}${m.id===S.me?'（我）':''} <span class="num">${pre ? twdC(b[m.id]?.owe||0) : yenC(b[m.id]?.owe||0)}</span></span>`).join('')}</div>
+  <div class="people" aria-label="每人分攤後的花費">${S.members.map(m => `<span class="pchip"${m.id===S.me?' style="border-color:var(--ai)"':''}>${MINI_AT(S.members.indexOf(m))}${esc(m.name)}${m.id===S.me?'（我）':''} <span class="num">${pre ? twdC(b[m.id]?.owe||0) : yenC(b[m.id]?.owe||0)}</span></span>`).join('')}</div>
   <div class="filters" role="group" aria-label="分類篩選">
     <button class="chip" data-filter="all" aria-pressed="${S.filter==='all'}" type="button">全部</button>
     ${cats.map(c => `<button class="chip" data-filter="${c.id}" aria-pressed="${S.filter===c.id}" type="button">${c.n}</button>`).join('')}
   </div>`;
-  if (!S.expLoaded && db) return h + `<div class="empty">載入帳目中…</div>`;
+  if (!S.expLoaded && db) return h + `<div class="empty">${PET('dog')}載入帳目中…</div>`;
   if (!list.length) return h + `<div class="empty">${PET('cat')}<b>${S.filter!=='all' ? '這個分類還沒有帳' : pre ? '還沒有行前費用' : '還沒有任何帳'}</b>${pre ? '按右下「＋ 記行前費用」，例如誰刷了四個人的機票、誰先付了飯店訂金。' : '按右下「＋ 記一筆」，填金額、誰付的、分給誰，四個人的手機會同步看到。'}</div>`;
   const byDay = {};
   for (const e of list) (byDay[e.date] ||= []).push(e);
+  let di = 0;
   for (const d of Object.keys(byDay).sort().reverse()) {
     const rows = byDay[d].sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
     const dayC = rows.reduce((s,e) => s + cost(e), 0), dayY = rows.reduce((s,e) => s + jpyOf(e), 0);
     const dlabel = pre ? d.replace(/^(\d+)-(\d+)-(\d+)$/, (_, y, m, dd) => `${+m}/${+dd}`) : d.slice(5).replace('-','/');
-    h += `<section class="day"><div class="dayhead"><h2>${dlabel}<small>週${wd(d)}${pre ? '・付款日' : ''}</small></h2><span class="num">${pre ? twdC(dayC) : yen(dayY)}</span></div>`;
+    h += `<section class="day"><div class="dayhead"><h2>${MINI_AT(di++)}${dlabel}<small>週${wd(d)}${pre ? '・付款日' : ''}</small></h2><span class="num">${pre ? twdC(dayC) : yen(dayY)}</span></div>`;
     for (const e of rows) {
       const c = CATS.find(x => x.id === e.cat) || CATS[5];
       const split = Money.sharers(e.split, memberIds());
@@ -747,20 +773,20 @@ function renderSettle(){
     <div><div class="lbl">旅途花費</div><div class="big num">${twdC(tripC)}</div><div class="sub num">≈ ${yenC(tripC)}</div></div>
   </section>
   <p class="note">兩部分合在一起算，結清一次就好。整趟總額 <b class="num">${twdC(preC + tripC)}</b>。</p>
-  <h3>每人收支（整趟）</h3><section class="card">`;
+  <div class="peek"><h3 style="margin:22px 0 8px">每人收支（整趟）</h3>${window.PETS.cat}</div><section class="card">`;
   for (const id of rowsIds) {
     const n = nets[id], w = Math.abs(n) / max * 50, me = id === S.me;
     h += `<div class="bal">
-      <div><b>${esc(mname(id))}${me ? '（我）' : ''}</b><div class="sub num">先付 ${twdC(b[id].paid)}・應分攤 ${twdC(b[id].owe)}</div></div>
+      <div><b>${MINI_AT(ids.indexOf(id))}${esc(mname(id))}${me ? '（我）' : ''}</b><div class="sub num">先付 ${twdC(b[id].paid)}・應分攤 ${twdC(b[id].owe)}</div></div>
       <div class="num ${n>0?'pos':n<0?'neg':''}" style="text-align:right;font-weight:600">${n>0?'應收 ':n<0?'應付 ':'打平 '}${n ? twdC(Math.abs(n)*100) : ''}</div>
       <div class="bar"><i style="background:var(${n>=0?'--pos':'--neg'});${n>=0?`left:50%;width:${w}%`:`right:50%;width:${w}%`}"></i></div>
     </div>`;
   }
-  h += `</section><h3>最少轉帳次數</h3>`;
+  h += `</section><div class="peek"><h3 style="margin:22px 0 8px">最少轉帳次數</h3>${window.PETS.dog}</div>`;
   const t = Money.transfers(nets, ids);
   if (!t.length) h += `<section class="card"><div class="empty">${PET('dog')}<b>目前大家打平</b>有人先付了共同費用之後，這裡會算出誰該轉給誰。</div></section>`;
   else {
-    h += `<section class="card">` + t.map(x => `<div class="xfer"${x.from===S.me||x.to===S.me?' style="background:var(--ai-soft)"':''}><b>${esc(mname(x.from))}</b><span class="arrow">轉給 →</span><b>${esc(mname(x.to))}</b>
+    h += `<section class="card">` + t.map(x => `<div class="xfer"${x.from===S.me||x.to===S.me?' style="background:var(--ai-soft)"':''}><b>${esc(mname(x.from))}</b><span class="arrow">${PAW()}轉給 →</span><b>${esc(mname(x.to))}</b>
       <span class="amt"><div class="num" style="font-weight:600">${twdC(x.v*100)}</div></span></div>`).join('') + `</section>`;
   }
   h += `<p class="note">${ok ? '✓ 已核對：每人先付合計 = 每人分攤合計 = 整趟總額，應收應付相加為 0。' : '⚠ 核對不平，請截圖傳到群組。'}<br>
@@ -772,10 +798,10 @@ function renderSettle(){
 function renderPlan(){
   let h = `<button class="airbtn" type="button" data-air="in"><span style="display:grid;gap:2px"><b>✈ 去程 IT230・回程 IT233</b><span>起飛時間、幾點要到機場</span></span><i>→</i></button>`;
   h += `<div class="legend"><span><span class="tag fixed">確定</span>已訂或已決定</span><span><span class="tag idea">建議</span>還在討論，點開可改成確定</span></div>`;
-  if (!S.planLoaded && db) return h + `<div class="empty">載入行程中…</div>`;
-  for (const d of DAYS) {
+  if (!S.planLoaded && db) return h + `<div class="empty">${PET('cat')}載入行程中…</div>`;
+  for (const [pi, d] of DAYS.entries()) {
     const items = S.plan.filter(p => p.day === d.id).sort((a,b) => (a.time||'99').localeCompare(b.time||'99') || (a.createdAt||0) - (b.createdAt||0));
-    h += `<section class="card pday"><div class="phead"><h2>${esc(d.label)}</h2><span class="base">${esc(d.base)}</span></div>`;
+    h += `<section class="card pday"><div class="phead"><h2>${MINI_AT(pi)}${esc(d.label)}</h2><span class="base">${esc(d.base)}</span></div>`;
     for (const p of items) {
       const tag = d.id === 'prep' ? (p.done ? '<span class="tag done">完成</span>' : '') : `<span class="tag ${p.kind==='fixed'?'fixed':'idea'}">${p.kind==='fixed'?'確定':'建議'}</span>`;
       h += `<button class="item ${p.kind==='idea' && d.id!=='prep' ? 'idea':''}" data-plan="${esc(p.id)}" type="button">
@@ -783,7 +809,7 @@ function renderPlan(){
         <span class="txt">${tag}<b>${esc(p.text)}</b>${p.note ? `<p>${esc(p.note)}</p>` : ''}</span></button>`;
     }
     if (!items.length) h += `<div class="item"><span class="time">—</span><span class="txt" style="color:var(--muted)">還沒有安排</span></div>`;
-    if (!S.readOnly) h += `<button class="additem" data-addplan="${d.id}" type="button">＋ 加一項</button>`;
+    if (!S.readOnly) h += `<button class="additem" data-addplan="${d.id}" type="button">${PAW()}＋ 加一項</button>`;
     h += `</section>`;
   }
   return h;
@@ -807,7 +833,7 @@ function expenseSheet(e, phase){
     : pre ? {date:todayStr(), title:'', amt:'', cur:'TWD', fee:0, cat:'flight', payer:defaultPayer(), split:S.members.map(m=>m.id)}
           : {date:defaultDate(), title:'', amt:'', cur:'JPY', fee:0, cat:'food', payer:defaultPayer(), split:S.members.map(m=>m.id)};
   const draw = () => {
-    openSheet(`<h2>${isNew ? (pre ? '記行前費用' : '記一筆') : '修改這筆'}</h2>
+    openSheet(`<h2>${MINI(isNew ? 'dog' : 'cat')}${isNew ? (pre ? '記行前費用' : '記一筆') : '修改這筆'}</h2>
       <div class="field"><label for="f-amt">金額</label>
         <div class="amtrow"><input id="f-amt" inputmode="decimal" placeholder="0" value="${esc(st.amt)}" autocomplete="off">
         <div class="seg" role="group" aria-label="幣別"><button type="button" data-cur="JPY" aria-pressed="${st.cur==='JPY'}">円</button><button type="button" data-cur="TWD" aria-pressed="${st.cur==='TWD'}">台幣</button></div></div>
@@ -884,7 +910,7 @@ function planSheet(p, day){
   const pCreated = p?.createdAt || Date.now(); const d = p ? p.day : day; const prep = d === 'prep';
   const st = p ? {...p} : {day:d, time:'', text:'', note:'', kind: prep ? 'todo' : 'fixed', done:false};
   const dl = DAYS.find(x => x.id === d)?.label || d;
-  openSheet(`<h2>${esc(dl)}・${isNew ? '加一項' : '修改'}</h2>
+  openSheet(`<h2>${MINI('dog')}${esc(dl)}・${isNew ? '加一項' : '修改'}</h2>
     ${prep ? '' : `<div class="field"><label for="p-time">時間（可空白）</label><input id="p-time" type="time" value="${esc(st.time)}"></div>`}
     <div class="field"><label for="p-text">${prep ? '要做的事' : '行程'}</label><input id="p-text" type="text" value="${esc(st.text)}" placeholder="${prep ? '例：預約租車、辦國際駕照' : '例：美麗海水族館'}"></div>
     <div class="field"><label for="p-note">備註</label><textarea id="p-note" placeholder="交通方式、預約編號、地址…">${esc(st.note)}</textarea></div>
@@ -915,7 +941,7 @@ function settingsSheet(){
   const mem = S.members.map(m => ({...m}));
   const used = new Set(S.expenses.flatMap(e => [e.payer, ...(e.split||[])]));
   const draw = () => {
-    openSheet(`<h2>成員・匯率</h2>
+    openSheet(`<h2>${MINI('cat')}成員・匯率</h2>
       <div class="field"><span class="lbl">同行成員（改名不影響已記的帳）</span>
         ${mem.map((m,i) => `<div class="mem"><input type="text" id="mem-${m.id}" data-i="${i}" value="${esc(m.name)}" aria-label="成員名稱">${used.has(m.id) || mem.length<=2 ? '' : `<button type="button" class="btn" data-rm="${i}">移除</button>`}</div>`).join('')}
         ${mem.length < 8 ? `<button type="button" class="btn" id="s-add">＋ 加成員</button>` : ''}</div>
@@ -947,6 +973,11 @@ function settingsSheet(){
 
 /* ---------- pets ---------- */
 const PET = k => `<div class="petbox">${window.PETS?.[k] || ''}</div>`;
+const MINI = k => (window.PETS?.[k] || '').replace('class="pet"', 'class="pet mini"');
+const MINI_AT = i => MINI(i % 2 ? 'dog' : 'cat');
+const PAW = () => window.PETS?.paw || '';
+{ const hp = document.querySelector('.hpets'); if (hp) hp.innerHTML = MINI('cat') + MINI('dog'); }
+const FOOT = () => `<div class="foot" aria-hidden="true">${window.PETS?.pair || ''}<p>${PAW()} 沖繩 2027・一路順風 ${PAW()}</p></div>`;
 
 /* ---------- flights (static) ---------- */
 function airSheet(which){
@@ -998,7 +1029,7 @@ const rainTxt = v => (v === null || v === undefined || v === '') ? '' : isFinite
 const dayTxt = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || '')); return m ? `${+m[2]}/${+m[3]}（${wd(d)}）` : String(d || ''); };
 function renderWeather(){
   const intro = `<p class="note" style="margin:0 4px 12px">1/5–1/7 那霸附近的天氣預報和穿搭建議。</p>`;
-  if (WX.state === 'idle' || WX.state === 'loading') return intro + `<div class="empty">讀取天氣中…</div>`;
+  if (WX.state === 'idle' || WX.state === 'loading') return intro + `<div class="empty">${PET('dog')}讀取天氣中…</div>`;
   if (WX.state !== 'ok') {
     const why = WX.state === 'offline' ? '現在沒有網路，有網路後切回這頁會再讀一次。' : WX.state === 'bad' ? '天氣資料的格式不對，暫時無法顯示。' : '還沒有放天氣資料。';
     return intro + `<section class="card"><div class="empty">${PET('pair')}<b>還沒有天氣資料</b>${why}<br>出發前幾天會更新，到時候這裡會顯示每天的天氣、最高／最低溫、降雨機率和穿搭建議。</div></section>
@@ -1008,7 +1039,7 @@ function renderWeather(){
   const d = WX.d, days = d.days.filter(x => x && typeof x === 'object');
   let h = intro;
   if (d.updated) h += `<p class="note" style="margin:-6px 4px 10px">更新時間：${esc(d.updated)}</p>`;
-  h += `<section class="card">` + (days.length ? days.map(x => `<div class="wxday">
+  h += `<div class="peek"><span></span>${window.PETS.dog}</div><section class="card">` + (days.length ? days.map(x => `<div class="wxday">
       <span class="wxic" aria-hidden="true">${skyIcon(x.sky)}</span>
       <span style="min-width:0"><b>${esc(dayTxt(x.date))}</b><div class="sub">${esc(x.sky || '—')}${rainTxt(x.rain) ? '・' + esc(rainTxt(x.rain)) : ''}</div></span>
       <span class="num wxt"><b>${esc(deg(x.hi))}</b> / ${esc(deg(x.lo))}</span></div>`).join('')
