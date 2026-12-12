@@ -1010,31 +1010,116 @@ function airSheet(which){
   $('.sheet').addEventListener('click', ev => { const b = ev.target.closest('[data-airtab]'); if (b) { airSheet(b.dataset.airtab); $('.sheet')?.scrollTo(0, 0); } });
 }
 
-/* ---------- weather & what to wear (reads weather.json next to this page) ---------- */
-let WX = {state:'idle', at:0};
+/* ---------- weather & what to wear ----------
+   Live forecast from Open-Meteo (Japan Meteorological Agency model first, best_match to fill gaps),
+   fetched by the browser when the 天氣穿搭 tab opens; refetched after 10 minutes.
+   More than 15 days before 1/5 there is no forecast yet → countdown + usual January weather.
+   If the live fetch fails → weather.json next to this page → a friendly message. */
+const WX_API = 'https://api.open-meteo.com/v1/forecast?latitude=26.2124&longitude=127.6809&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&models=jma_seamless,best_match&timezone=Asia%2FTokyo&start_date=2027-01-05&end_date=2027-01-07';
+const WX_TTL = 600000;
+let WX = {state:'idle', at:0}, wxSeq = 0;
+const tokyoToday = () => { try { return new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Tokyo', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date()); } catch { return todayStr(); } };
+const dayNum = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
+const daysToTrip = () => dayNum(TRIP_START) - dayNum(tokyoToday());
+const WX_HORIZON = 14;   // Open-Meteo accepts dates up to today + 14 (Tokyo); later dates make the whole request fail
+const isoDay = n => new Date(n * 864e5).toISOString().slice(0, 10);
+const wxURL = () => { const last = isoDay(dayNum(tokyoToday()) + WX_HORIZON); return last < TRIP_END ? WX_API.replace('end_date=' + TRIP_END, 'end_date=' + last) : WX_API; };
+const WCODE = {0:'晴',1:'晴時多雲',2:'多雲',3:'陰',45:'霧',48:'霧',51:'毛毛雨',53:'毛毛雨',55:'較強毛毛雨',56:'凍毛毛雨',57:'凍毛毛雨',
+  61:'小雨',63:'雨',65:'大雨',66:'凍雨',67:'凍雨',71:'小雪',73:'雪',75:'大雪',77:'霰',80:'陣雨',81:'較強陣雨',82:'強陣雨',85:'陣雪',86:'陣雪',95:'雷雨',96:'雷雨夾冰雹',99:'雷雨夾冰雹'};
+const num = v => (v === null || v === undefined || v === '' || !isFinite(+v)) ? null : +v;
+const mdTxt = d => { const m = /^\d{4}-(\d{2})-(\d{2})$/.exec(d); return m ? `${+m[1]}/${+m[2]}` : d; };
+const md = list => list.map(mdTxt).join('、');
+
+// Clothes for one day from high / low / rain chance / sky.
+function wearFor(x){
+  const hi = num(x.hi), lo = num(x.lo), rain = num(x.rain), sky = String(x.sky || '');
+  if (hi === null && lo === null && rain === null) return '';
+  const cold = lo !== null ? lo : hi - 5, warm = hi !== null ? hi : lo + 5;
+  let w = warm >= 25 ? '短袖就夠，早晚帶件薄襯衫，注意防曬'
+    : warm >= 22 ? '短袖＋薄外套，室內冷氣強可以披著'
+    : warm >= 19 ? '短袖或薄長袖＋帽T／薄毛衣，再一件擋風外套'
+    : warm >= 16 ? '長袖＋薄毛衣，外面加防風外套'
+    : '長袖＋毛衣或刷毛，外面穿防風保暖外套';
+  if (cold !== null && cold <= 12 && warm >= 16) w += '；早晚偏冷，多帶一件保暖的';
+  if (/雷/.test(sky)) w += '；有雷雨，海邊和戶外行程先準備備案';
+  if (rain !== null && rain >= 60) w += '；降雨機率高，帶傘、穿不怕濕的鞋';
+  else if (rain !== null && rain >= 30) w += '；可能下雨，包包放一把折傘';
+  else if (rain === null && /雨/.test(sky)) w += '；可能下雨，記得帶傘';
+  return `${dayTxt(x.date)}${hi !== null ? ` 最高 ${Math.round(hi)}°` : ''}${lo !== null ? ` 最低 ${Math.round(lo)}°` : ''}：${w}。`;
+}
+
+// Open-Meteo daily → [{date, sky, hi, lo, rain}] using _jma_seamless first, _best_match to fill.
+function fromOpenMeteo(j){
+  const dl = j && typeof j === 'object' && j.daily;
+  if (!dl || !Array.isArray(dl.time)) return null;
+  const F = [['weather_code','天氣'], ['temperature_2m_max','最高溫'], ['temperature_2m_min','最低溫'], ['precipitation_probability_max','降雨機率']];
+  const filled = {}, days = [];
+  dl.time.forEach((date, i) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date))) return;
+    const v = {};
+    for (const [k, label] of F) {
+      const a = num(dl[k + '_jma_seamless']?.[i]), b = num(dl[k + '_best_match']?.[i]);
+      v[k] = a !== null ? a : b;
+      if (a === null && b !== null) (filled[label] ||= []).push(date);
+    }
+    if (Object.values(v).every(x => x === null)) return;
+    const code = v.weather_code;
+    days.push({date, sky: code === null ? '' : (WCODE[Math.round(code)] || ''), hi: v.temperature_2m_max, lo: v.temperature_2m_min, rain: v.precipitation_probability_max});
+  });
+  if (!days.length) return null;
+  const fill = Object.entries(filled).map(([label, ds]) => `${label}（${md(ds)}）`);
+  const missing = ['2027-01-05','2027-01-06','2027-01-07'].filter(d => !days.some(x => x.date === d));
+  const now = new Date(), hm = `${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  return {updated: hm + '（切回這頁超過 10 分鐘會自動更新）', days,
+    wear: days.map(wearFor).filter(Boolean).concat('沖繩一月常吹東北季風，海邊和高處體感會比氣溫再冷 2–3 度。'),
+    note: '來源：Open-Meteo・日本氣象廳 JMA 模型（jma_seamless）' + (fill.length ? `；JMA 沒有的欄位改用 Open-Meteo best_match 補：${fill.join('、')}` : '') + '。'
+      + (missing.length ? ` ${md(missing)} 的預報還沒出來，越接近出發越完整。` : '')};
+}
+
+async function getJSON(url, ms){
+  const ac = typeof AbortController === 'function' ? new AbortController() : null;
+  const t = ac && setTimeout(() => ac.abort(), ms);
+  try { const r = await fetch(url, {cache:'no-store', signal: ac?.signal}); return {status: r.status, ok: r.ok, j: await r.json().catch(() => undefined)}; }
+  finally { if (t) clearTimeout(t); }
+}
+
 async function loadWeather(){
+  const seq = ++wxSeq;
   WX = {...WX, state: WX.state === 'ok' ? 'ok' : 'loading'};
+  if (S.tab === 'wx' && WX.state === 'loading') render();
+  const left = daysToTrip();
   let next;
-  try {
-    const r = await fetch('weather.json?t=' + Date.now(), {cache:'no-store'});
-    if (!r.ok) next = {state:'none'};
-    else { let j; try { j = await r.json(); } catch { j = null; } next = j && typeof j === 'object' && Array.isArray(j.days) ? {state:'ok', d:j} : {state:'bad'}; }
-  } catch { next = {state: navigator.onLine ? 'none' : 'offline'}; }
+  if (left > WX_HORIZON) next = {state:'far', left};   // 15+ days out: 1/5 is not in any forecast yet
+  else {
+    try { const r = await getJSON(wxURL(), 12000); const d = r.ok ? fromOpenMeteo(r.j) : null; if (d) next = {state:'ok', d, src:'live'}; } catch {}
+    if (!next) {                                       // live forecast failed → weather.json
+      try {
+        const r = await getJSON('weather.json?t=' + Date.now(), 8000);
+        next = !r.ok ? {state:'none'} : r.j && typeof r.j === 'object' && Array.isArray(r.j.days) ? {state:'ok', d:r.j, src:'file'} : {state:'bad'};
+      } catch { next = {state: navigator.onLine === false ? 'offline' : 'none'}; }
+    }
+    next.left = left;
+  }
+  if (seq !== wxSeq) return;
   WX = {...next, at:Date.now()};
   if (S.tab === 'wx') render();
 }
-const skyIcon = t => { t = String(t || ''); return /雷/.test(t) ? '⛈' : /雨/.test(t) ? '☂' : /晴/.test(t) && /雲|陰/.test(t) ? '⛅' : /晴/.test(t) ? '☀' : /雲|陰/.test(t) ? '☁' : /風/.test(t) ? '🌬' : '🌤'; };
+const wxStale = () => WX.state === 'idle' || (WX.state !== 'loading' && Date.now() - WX.at > WX_TTL);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.tab === 'wx' && wxStale()) loadWeather(); });
+
+const skyIcon = t => { t = String(t || ''); return /雷/.test(t) ? '⛈' : /雪|霰/.test(t) ? '❄' : /雨/.test(t) ? '☂' : /霧/.test(t) ? '🌫' : /晴/.test(t) && /雲|陰/.test(t) ? '⛅' : /晴/.test(t) ? '☀' : /雲|陰/.test(t) ? '☁' : /風/.test(t) ? '🌬' : '🌤'; };
 const deg = v => (v === null || v === undefined || v === '' || !isFinite(+v)) ? '—' : Math.round(+v) + '°';
 const rainTxt = v => (v === null || v === undefined || v === '') ? '' : isFinite(+v) ? `降雨 ${Math.round(+v)}%` : String(v);
 const dayTxt = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || '')); return m ? `${+m[2]}/${+m[3]}（${wd(d)}）` : String(d || ''); };
+const WX_USUAL = `<h3>先參考：一月的沖繩</h3><section class="card wxwear"><p>往年一月那霸大約白天 19°C、早晚 14°C 上下，常有東北季風，體感比數字冷。</p>
+      <p>建議洋蔥式穿法：短袖或薄長袖＋薄毛衣／帽T＋一件擋風外套，帶一把折傘。</p></section>`;
 function renderWeather(){
   const intro = `<p class="note" style="margin:0 4px 12px">1/5–1/7 那霸附近的天氣預報和穿搭建議。</p>`;
   if (WX.state === 'idle' || WX.state === 'loading') return intro + `<div class="empty">${PET('dog')}讀取天氣中…</div>`;
+  if (WX.state === 'far') return intro + `<section class="card"><div class="empty">${PET('pair')}<b>離出發還有 ${WX.left} 天</b>大約出發前兩週才有預報，到時候打開這頁會自動抓日本氣象廳的預報，顯示每天的天氣、最高／最低溫、降雨機率和穿搭建議。</div></section>` + WX_USUAL;
   if (WX.state !== 'ok') {
-    const why = WX.state === 'offline' ? '現在沒有網路，有網路後切回這頁會再讀一次。' : WX.state === 'bad' ? '天氣資料的格式不對，暫時無法顯示。' : '還沒有放天氣資料。';
-    return intro + `<section class="card"><div class="empty">${PET('pair')}<b>還沒有天氣資料</b>${why}<br>出發前幾天會更新，到時候這裡會顯示每天的天氣、最高／最低溫、降雨機率和穿搭建議。</div></section>
-      <h3>先參考：一月的沖繩</h3><section class="card wxwear"><p>往年一月那霸大約白天 19°C、早晚 14°C 上下，常有東北季風，體感比數字冷。</p>
-      <p>建議洋蔥式穿法：短袖或薄長袖＋薄毛衣／帽T＋一件擋風外套，帶一把折傘。</p></section>`;
+    const why = WX.state === 'offline' ? '現在沒有網路，有網路後切回這頁會再抓一次。' : '暫時抓不到預報，過一陣子切回這頁會再試一次。';
+    return intro + `<section class="card"><div class="empty">${PET('pair')}<b>還沒有天氣資料</b>${why}</div></section>` + WX_USUAL;
   }
   const d = WX.d, days = d.days.filter(x => x && typeof x === 'object');
   let h = intro;
@@ -1046,7 +1131,8 @@ function renderWeather(){
     : `<div class="empty">預報裡還沒有日期。</div>`) + `</section>`;
   const wear = Array.isArray(d.wear) ? d.wear.filter(Boolean) : d.wear ? [d.wear] : [];
   h += `<h3>穿搭建議</h3><section class="card wxwear">${PET('cat')}${wear.length ? wear.map(w => `<p>${esc(w)}</p>`).join('') : '<p>還沒有穿搭建議。</p>'}</section>`;
-  if (d.note) h += `<p class="note">${esc(d.note)}</p>`;
+  const note = [d.note, WX.src === 'file' ? '來源：weather.json（即時預報暫時抓不到，切回這頁會再試一次）' : ''].filter(Boolean);
+  if (note.length) h += `<p class="note">${note.map(x => esc(x)).join('<br>')}</p>`;
   return h;
 }
 
@@ -1054,7 +1140,7 @@ function renderWeather(){
 document.addEventListener('click', ev => {
   const t = ev.target.closest('[data-tab],[data-filter],[data-exp],[data-plan],[data-addplan],[data-close],#fab,#btnSettings,#btnMe,#btnAir,[data-air]');
   if (!t) return;
-  if (t.dataset.tab) { S.tab = t.dataset.tab; try { history.replaceState(null, '', '#' + S.tab); } catch {} render(); window.scrollTo(0,0); if (S.tab === 'wx' && Date.now() - WX.at > 600000) loadWeather(); }
+  if (t.dataset.tab) { S.tab = t.dataset.tab; try { history.replaceState(null, '', '#' + S.tab); } catch {} render(); window.scrollTo(0,0); if (S.tab === 'wx' && wxStale()) loadWeather(); }
   else if (t.dataset.filter) { S.filter = t.dataset.filter; render(); }
   else if (t.dataset.exp) { const e = S.expenses.find(x => x.id === t.dataset.exp); if (e) { if (S.readOnly) return; expenseSheet(e); } }
   else if (t.dataset.plan) { const p = S.plan.find(x => x.id === t.dataset.plan); if (p && !S.readOnly) planSheet(p); }
@@ -1069,10 +1155,10 @@ document.addEventListener('click', ev => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 function fromHash(){ const h = location.hash.slice(1); if (['pre','ledger','settle','plan','wx'].includes(h)) S.tab = h; }
 if (todayStr() < TRIP_START) S.tab = 'pre';
-window.addEventListener('hashchange', () => { fromHash(); render(); });
+window.addEventListener('hashchange', () => { fromHash(); render(); if (S.tab === 'wx' && wxStale()) loadWeather(); });
 fromHash();
 render();
-loadWeather();
+if (S.tab === 'wx') loadWeather();
 window.__toast = toast;
 
 /* ---------- data ---------- */
